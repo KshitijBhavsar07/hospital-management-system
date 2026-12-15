@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Welcome, {{ username }}</h2>
+    <p>Your role: <b>{{ role }}</b></p>
+    {% if role in ["Admin", "Receptionist", "Doctor"] %}
+        <p><a href="/patients">View patients</a></p>
+    {% endif %}
+    {% if role in ["Admin", "Receptionist"] %}
+        <p><a href="/patients/add">Register patient</a></p>
+        <p><a href="/appointments/book">Book appointment</a></p>
+        <p><a href="/appointments">Today's appointments</a></p>
+    {% endif %}
+    {% if role == "Doctor" %}
+        <p><a href="/doctor/queue">My queue</a></p>
+        <p><a href="/doctor/lab-results">Lab results</a></p>
+    {% endif %}
+    {% if role in ["Admin", "Pharmacist"] %}
+        <p><a href="/pharmacy">Pharmacy</a></p>
+    {% endif %}
+    {% if role in ["Admin", "Lab Technician"] %}
+        <p><a href="/lab">Lab</a></p>
+    {% endif %}
+    {% if role == "Admin" %}
+    <p><a href="/reports">Reports</a></p>
+{% endif %}
+    <a href="/logout">Logout</a>
+</div>
+{% endblock %}

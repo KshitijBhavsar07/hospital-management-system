@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Generate Bill</h2>
+    <p><b>{{ appt['patient_name'] }}</b> | Dr. {{ appt['doctor_name'] }} | {{ appt['date'] }}</p>
+
+    <h3>Prescribed medicines</h3>
+    <ul>
+        {% for m in medicines %}
+        <li>{{ m['medicine'] }} ({{ m['dosage'] }}, {{ m['duration'] }} days)</li>
+        {% else %}
+        <li>None</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Lab tests</h3>
+    <ul>
+        {% for t in tests %}
+        <li>{{ t['test_name'] }}</li>
+        {% else %}
+        <li>None</li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST">
+        <label>Consultation fee (₹)</label>
+        <input type="number" name="consultation_fee" min="0" step="0.01" value="0" required>
+        <label>Medicine charges (₹)</label>
+        <input type="number" name="medicine_charges" min="0" step="0.01" value="0" required>
+        <label>Lab charges (₹)</label>
+        <input type="number" name="lab_charges" min="0" step="0.01" value="0" required>
+        <button type="submit">Generate bill</button>
+    </form>
+    <p><a href="/billing">← Back</a></p>
+</div>
+{% endblock %}

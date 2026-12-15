@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Book Appointment</h2>
+    <form method="POST">
+        <select name="patient_id" required>
+            <option value="">Select patient</option>
+            {% for p in patients %}
+            <option value="{{ p['id'] }}">{{ "P%03d"|format(p['id']) }} - {{ p['name'] }}</option>
+            {% endfor %}
+        </select>
+        <select name="doctor_id" required>
+            <option value="">Select doctor</option>
+            {% for d in doctors %}
+            <option value="{{ d['id'] }}">Dr. {{ d['username'] }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Book (today)</button>
+    </form>
+    <p><a href="/dashboard">← Back</a></p>
+</div>
+{% endblock %}

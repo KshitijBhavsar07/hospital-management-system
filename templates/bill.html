@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2 style="text-align:center;">🏥 Hospital Bill</h2>
+    <p>
+        Bill no: <b>{{ "B%03d"|format(bill['id']) }}</b><br>
+        Date: {{ bill['date'] }}<br>
+        Patient: <b>{{ bill['patient_name'] }}</b> ({{ bill['phone'] }})<br>
+        Doctor: Dr. {{ bill['doctor_name'] }}
+    </p>
+    <table>
+        <tr><td>Consultation fee</td><td>₹{{ "%.2f"|format(bill['consultation_fee']) }}</td></tr>
+        <tr><td>Medicine charges</td><td>₹{{ "%.2f"|format(bill['medicine_charges']) }}</td></tr>
+        <tr><td>Lab charges</td><td>₹{{ "%.2f"|format(bill['lab_charges']) }}</td></tr>
+        <tr class="total"><td>Total</td><td>₹{{ "%.2f"|format(bill['total']) }}</td></tr>
+    </table>
+    <p>Status: <b>{{ bill['status'] }}</b></p>
+
+    <div class="no-print">
+        {% if bill['status'] == 'Unpaid' %}
+        <form method="POST" action="/billing/{{ bill['id'] }}/paid">
+            <button type="submit">Mark as paid</button>
+        </form>
+        {% endif %}
+        <button onclick="window.print()" style="margin-top:8px;">Print bill</button>
+        <p><a href="/billing">← Back to billing</a></p>
+    </div>
+</div>
+{% endblock %}

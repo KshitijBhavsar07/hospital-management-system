@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>Patients</h2>
+    <form method="GET">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search by name or phone">
+        <button type="submit">Search</button>
+    </form>
+    <p><a href="/patients/add">+ Register new patient</a> | <a href="/dashboard">Dashboard</a></p>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th></tr>
+        {% for p in patients %}
+        <tr>
+            <td>{{ "P%03d"|format(p["id"]) }}</td>
+            <td>{{ p["name"] }}</td>
+            <td>{{ p["age"] }}</td>
+            <td>{{ p["gender"] }}</td>
+            <td>{{ p["phone"] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No patients found</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>Billing</h2>
+
+    <h3>Ready for billing</h3>
+    <table>
+        <tr><th>Date</th><th>Patient</th><th>Doctor</th><th></th></tr>
+        {% for a in pending %}
+        <tr>
+            <td>{{ a['date'] }}</td>
+            <td>{{ a['patient_name'] }}</td>
+            <td>Dr. {{ a['doctor_name'] }}</td>
+            <td><a href="/billing/create/{{ a['id'] }}">Generate bill</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nothing pending</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Recent bills</h3>
+    <table>
+        <tr><th>Bill</th><th>Patient</th><th>Total</th><th>Status</th><th></th></tr>
+        {% for b in bills %}
+        <tr>
+            <td>{{ "B%03d"|format(b['id']) }}</td>
+            <td>{{ b['patient_name'] }}</td>
+            <td>₹{{ "%.2f"|format(b['total']) }}</td>
+            <td>{{ b['status'] }}</td>
+            <td><a href="/billing/{{ b['id'] }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No bills yet</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

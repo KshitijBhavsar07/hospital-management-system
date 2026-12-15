@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.get('username') %}
+    <nav>
+        <span class="brand">🏥 HMS</span>
+        <a href="/dashboard">Home</a>
+        {% if session['role'] in ['Admin', 'Receptionist', 'Doctor'] %}<a href="/patients">Patients</a>{% endif %}
+        {% if session['role'] in ['Admin', 'Receptionist'] %}
+            <a href="/appointments">Appointments</a>
+            <a href="/billing">Billing</a>
+        {% endif %}
+        {% if session['role'] == 'Doctor' %}
+            <a href="/doctor/queue">My queue</a>
+            <a href="/doctor/lab-results">Lab results</a>
+        {% endif %}
+        {% if session['role'] == 'Admin' %}<a href="/reports">Reports</a>{% endif %}
+        {% if session['role'] in ['Admin', 'Pharmacist'] %}<a href="/pharmacy">Pharmacy</a>{% endif %}
+        {% if session['role'] in ['Admin', 'Lab Technician'] %}<a href="/lab">Lab</a>{% endif %}
+        <span class="right">{{ session['username'] }} ({{ session['role'] }}) | <a href="/logout">Logout</a></span>
+    </nav>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, m in messages %}
+            <p class="flash {{ category }}">{{ m }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

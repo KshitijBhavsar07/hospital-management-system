@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>My Queue (Today)</h2>
+    <p><a href="/dashboard">Dashboard</a></p>
+    <table>
+        <tr><th>Token</th><th>Patient</th><th>Age</th><th>Gender</th><th>Status</th><th></th></tr>
+        {% for q in queue %}
+        <tr>
+            <td>{{ q['token'] }}</td>
+            <td>{{ q['patient_name'] }}</td>
+            <td>{{ q['age'] }}</td>
+            <td>{{ q['gender'] }}</td>
+            <td>{{ q['status'] }}</td>
+            <td>
+                {% if q['status'] == 'Waiting' %}
+                <a href="/doctor/consult/{{ q['id'] }}">Consult</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No patients in your queue today</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>Lab: Pending Tests</h2>
+    <p><a href="/dashboard">Dashboard</a></p>
+    <table>
+        <tr><th>Patient</th><th>Test</th><th>Result</th></tr>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o['patient_name'] }}</td>
+            <td>{{ o['test_name'] }}</td>
+            <td>
+                <form method="POST" action="/lab/{{ o['id'] }}/result" class="row">
+                    <input type="text" name="result" placeholder="Enter result" required>
+                    <button type="submit">Save</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No pending tests</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

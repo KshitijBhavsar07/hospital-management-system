@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Register Patient</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full name" required>
+        <input type="number" name="age" placeholder="Age" required>
+        <select name="gender" required>
+            <option value="">Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <input type="text" name="phone" placeholder="Phone number" required>
+        <textarea name="address" placeholder="Address"></textarea>
+        <button type="submit">Save Patient</button>
+    </form>
+    <p><a href="/dashboard">← Back</a></p>
+</div>
+{% endblock %}

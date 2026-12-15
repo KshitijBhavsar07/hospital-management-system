@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>Consultation</h2>
+    <p><b>{{ appt['name'] }}</b> | Age {{ appt['age'] }} | {{ appt['gender'] }} | Token {{ appt['token'] }}</p>
+    <form method="POST">
+        <input type="text" name="diagnosis" placeholder="Diagnosis" required>
+        <textarea name="notes" placeholder="Notes / advice"></textarea>
+
+        <h3>Medicines</h3>
+        {% for i in range(3) %}
+        <div class="row">
+            <input type="text" name="medicine" placeholder="Medicine">
+            <input type="text" name="dosage" placeholder="Dosage (1-0-1)">
+            <input type="text" name="duration" placeholder="Days">
+        </div>
+        {% endfor %}
+
+        <h3>Lab tests (optional)</h3>
+        <input type="text" name="lab_tests" placeholder="e.g. Blood test, X-ray (separate with commas)">
+
+        <button type="submit">Save consultation</button>
+    </form>
+    <p><a href="/doctor/queue">← Back to queue</a></p>
+</div>
+{% endblock %}

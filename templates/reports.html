@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>Admin Reports</h2>
+
+    <div class="stats">
+        <div class="stat"><span>{{ stats['total_patients'] }}</span>Total patients</div>
+        <div class="stat"><span>{{ stats['today_appointments'] }}</span>Appointments today</div>
+        <div class="stat"><span>₹{{ "%.2f"|format(stats['revenue']) }}</span>Revenue (paid)</div>
+        <div class="stat"><span>{{ stats['pending_prescriptions'] }}</span>Pending prescriptions</div>
+        <div class="stat"><span>{{ stats['pending_lab'] }}</span>Pending lab tests</div>
+        <div class="stat"><span>{{ stats['unpaid_bills'] }}</span>Unpaid bills</div>
+    </div>
+
+    <h3>Appointments per doctor</h3>
+    <table>
+        <tr><th>Doctor</th><th>Total appointments</th></tr>
+        {% for d in per_doctor %}
+        <tr><td>Dr. {{ d['doctor_name'] }}</td><td>{{ d['total'] }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No data yet</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Revenue by day (last 7 days with payments)</h3>
+    <table>
+        <tr><th>Date</th><th>Amount</th></tr>
+        {% for r in daily_revenue %}
+        <tr><td>{{ r['day'] }}</td><td>₹{{ "%.2f"|format(r['amount']) }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No paid bills yet</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

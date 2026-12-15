@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+    <h2>Pharmacy: Pending Prescriptions</h2>
+    <p><a href="/dashboard">Dashboard</a></p>
+    {% for r in prescriptions %}
+    <div class="box">
+        <p><b>{{ r['info']['patient_name'] }}</b> | Dr. {{ r['info']['doctor_name'] }} | Diagnosis: {{ r['info']['diagnosis'] }}</p>
+        <table>
+            <tr><th>Medicine</th><th>Dosage</th><th>Days</th></tr>
+            {% for i in r['items'] %}
+            <tr><td>{{ i['medicine'] }}</td><td>{{ i['dosage'] }}</td><td>{{ i['duration'] }}</td></tr>
+            {% endfor %}
+        </table>
+        <form method="POST" action="/pharmacy/{{ r['info']['id'] }}/dispense">
+            <button type="submit">Dispense</button>
+        </form>
+    </div>
+    {% else %}
+    <p>No pending prescriptions</p>
+    {% endfor %}
+</div>
+{% endblock %}
